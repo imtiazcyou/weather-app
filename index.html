@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Look up current weather and a 7-day forecast for any city. Built with the free Open-Meteo API." />
+  <title>Weather App — Md Imtiaz</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c1b2a'/%3E%3Ccircle cx='24' cy='26' r='10' fill='%23f5c15a'/%3E%3Cellipse cx='40' cy='36' rx='14' ry='9' fill='%23e8eef5'/%3E%3Cellipse cx='28' cy='38' rx='12' ry='8' fill='%23d5deea'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Weather</h1>
+        <p>Current conditions &amp; 7-day forecast</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="unit-toggle" role="group" aria-label="Temperature unit">
+        <button type="button" data-unit="celsius" class="is-active" aria-pressed="true">°C</button>
+        <button type="button" data-unit="fahrenheit" aria-pressed="false">°F</button>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <form class="search-form" role="search" autocomplete="off">
+      <label class="sr-only" for="city-input">Search for a city</label>
+      <div class="search-box">
+        <input id="city-input" type="search" placeholder="Search for a city…" name="q" />
+        <button type="button" class="geo-btn" id="geo-btn" title="Use my location" aria-label="Use my location">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+            <circle cx="12" cy="12" r="8"></circle>
+          </svg>
+        </button>
+        <button type="submit" class="search-submit">Search</button>
+      </div>
+      <ul class="suggestions" id="suggestions" hidden></ul>
+    </form>
+
+    <p class="status" id="status" role="status"></p>
+
+    <section class="current-card" id="current" hidden>
+      <div class="current-main">
+        <div>
+          <p class="place" id="place"></p>
+          <p class="local-time" id="local-time"></p>
+          <h2 class="temp" id="temp"></h2>
+          <p class="condition" id="condition"></p>
+          <p class="feels" id="feels"></p>
+        </div>
+        <div class="hero-icon" id="hero-icon" aria-hidden="true"></div>
+      </div>
+      <ul class="metrics" id="metrics"></ul>
+    </section>
+
+    <section class="forecast-wrap" id="forecast-wrap" hidden>
+      <h2>7-day forecast</h2>
+      <div class="forecast" id="forecast"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Weather data from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Built by <a href="https://github.com/imtiazmahmud3438-ops" target="_blank" rel="noopener noreferrer">Md Imtiaz</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
