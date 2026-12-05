@@ -2,7 +2,7 @@
 
 Search any city, or use your location, to view current conditions and a 7-day forecast. Temperature can be shown in Celsius or Fahrenheit.
 
-**Live demo:** [https://imtiazmahmud3438-ops.github.io/weather-app/](https://imtiazmahmud3438-ops.github.io/weather-app/)
+**Live demo:** [https://imtiazcyou.github.io/weather-app/](https://imtiazcyou.github.io/weather-app/)
 
 ![Screenshot of the weather app showing the forecast for Dhaka](screenshot.png)
 
